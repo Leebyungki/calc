@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>적금 이자 계산기 - 세후 만기 수령액 계산 | 척척계산기</title>
+<meta name="description" content="월 납입액, 금리, 기간만 넣으면 적금·예금 만기 수령액과 세후 이자를 계산합니다. 일반과세 15.4%, 비과세, 세금우대 반영.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/savings.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>적금·예금 이자 계산기</h1>
+<p class="sub">만기에 실제로 받는 돈(세후)을 계산해 드려요.</p>
+<div class="card">
+<label for="kind">상품</label><select id="kind"><option value="s">적금 (매달 납입)</option><option value="d">예금 (한 번에 예치)</option></select>
+<label for="a">월 납입액 / 예치금 (원)</label><input id="a" class="money" inputmode="numeric" placeholder="예: 500,000">
+<div class="row">
+<div><label for="r">연 이자율 (%)</label><input id="r" inputmode="decimal" placeholder="예: 3.5"></div>
+<div><label for="n">기간 (개월)</label><input id="n" inputmode="numeric" placeholder="예: 12"></div>
+</div>
+<label for="tax">과세 방식</label><select id="tax"><option value="0.154">일반과세 (15.4%)</option><option value="0.014">세금우대 (1.4%)</option><option value="0">비과세</option></select>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>적금 이자 계산 방법 (단리)</h2>
+<p>적금은 매달 넣은 돈마다 예치 기간이 달라서, 이자 = 월 납입액 × 금리 ÷ 12 × (n × (n+1) ÷ 2) 로 계산합니다. 그래서 연 5% 적금이라도 실제 이자는 원금의 약 2.7% 수준입니다.</p>
+<h2>이자소득세</h2>
+<p>일반과세는 이자의 15.4%(소득세 14% + 지방소득세 1.4%)를 떼고 받습니다. 비과세종합저축 등 비과세 상품은 세금이 없습니다.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+function calc(){var a=num('a'),r=num('r')/100,n=Math.round(num('n')),tx=parseFloat(document.getElementById('tax').value);
+if(!a||!r||!n){alert('금액, 이자율, 기간을 입력해 주세요');return}
+var principal,interest;if(document.getElementById('kind').value=='s'){principal=a*n;interest=a*r/12*n*(n+1)/2}else{principal=a;interest=a*r*n/12}
+var tax=Math.floor(interest*tx/10)*10,net=interest-tax;
+show('out','<div>만기 수령액 (세후)</div><div class="big">'+won(principal+net)+'</div><table><tr><td>원금 합계</td><td>'+won(principal)+'</td></tr><tr><td>세전 이자</td><td>'+won(interest)+'</td></tr><tr><td>이자 과세</td><td>-'+won(tax)+'</td></tr><tr><th>세후 이자</th><th>'+won(net)+'</th></tr></table>')}
+</script>
+</body></html>

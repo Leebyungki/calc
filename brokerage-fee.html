@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 중개수수료 계산기 2026 - 복비 계산 | 척척계산기</title>
+<meta name="description" content="주택 매매·전세·월세 부동산 중개수수료(복비)를 법정 상한요율로 계산합니다. 월세 환산 거래금액, 부가세 포함 금액.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/brokerage-fee.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>부동산 중개수수료(복비) 계산기</h1>
+<p class="sub">주택 매매·전세·월세 중개보수 상한액을 계산해 드려요.</p>
+<div class="card">
+<label for="k">거래 종류</label><select id="k"><option value="sale">매매·교환</option><option value="lease">전세</option><option value="rent">월세</option></select>
+<div class="row">
+<div><label for="p">매매가 / 보증금 (원)</label><input id="p" class="money" inputmode="numeric" placeholder="예: 500,000,000"></div>
+<div><label for="m">월세 (원, 월세만)</label><input id="m" class="money" inputmode="numeric" value="0"></div>
+</div>
+<label><input id="v" type="checkbox" style="width:auto" checked> 부가세 10% 포함 (일반과세자 중개사무소)</label>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>주택 중개보수 상한요율 (2021년 10월 개정)</h2>
+<table><tr><th>매매 거래금액</th><th>상한요율</th><th>한도</th></tr>
+<tr><td>5천만원 미만</td><td>0.6%</td><td>25만원</td></tr><tr><td>5천만~2억 미만</td><td>0.5%</td><td>80만원</td></tr>
+<tr><td>2억~9억 미만</td><td>0.4%</td><td>-</td></tr><tr><td>9억~12억 미만</td><td>0.5%</td><td>-</td></tr>
+<tr><td>12억~15억 미만</td><td>0.6%</td><td>-</td></tr><tr><td>15억 이상</td><td>0.7%</td><td>-</td></tr></table>
+<table><tr><th>전월세 거래금액</th><th>상한요율</th><th>한도</th></tr>
+<tr><td>5천만원 미만</td><td>0.5%</td><td>20만원</td></tr><tr><td>5천만~1억 미만</td><td>0.4%</td><td>30만원</td></tr>
+<tr><td>1억~6억 미만</td><td>0.3%</td><td>-</td></tr><tr><td>6억~12억 미만</td><td>0.4%</td><td>-</td></tr>
+<tr><td>12억~15억 미만</td><td>0.5%</td><td>-</td></tr><tr><td>15억 이상</td><td>0.6%</td><td>-</td></tr></table>
+<h2>월세 거래금액 계산</h2>
+<p>월세는 보증금 + (월세 × 100)을 거래금액으로 봅니다. 이 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 상한요율 안에서 중개사와 협의해 정하며, 시·도 조례에 따라 다를 수 있습니다.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+var SALE=[[5e7,.006,250000],[2e8,.005,800000],[9e8,.004,0],[12e8,.005,0],[15e8,.006,0],[Infinity,.007,0]];
+var LEASE=[[5e7,.005,200000],[1e8,.004,300000],[6e8,.003,0],[12e8,.004,0],[15e8,.005,0],[Infinity,.006,0]];
+function calc(){var k=document.getElementById('k').value,p=num('p'),m=num('m');if(!p){alert('금액을 입력해 주세요');return}
+var amt=p;if(k=='rent'){amt=p+m*100;if(amt<5e7)amt=p+m*70}
+var T=k=='sale'?SALE:LEASE,row;for(var i=0;i<T.length;i++)if(amt<T[i][0]){row=T[i];break}
+var fee=amt*row[1];if(row[2]&&fee>row[2])fee=row[2];fee=Math.floor(fee);
+var withV=document.getElementById('v').checked;
+show('out','<div>중개수수료 상한</div><div class="big">'+won(withV?fee*1.1:fee)+'</div><table><tr><td>거래금액</td><td>'+won(amt)+'</td></tr><tr><td>상한요율</td><td>'+(row[1]*100).toFixed(1)+'%'+(row[2]?' (한도 '+won(row[2])+')':'')+'</td></tr><tr><td>수수료 (부가세 전)</td><td>'+won(fee)+'</td></tr>'+(withV?'<tr><td>부가세</td><td>'+won(fee*0.1)+'</td></tr>':'')+'</table>')}
+</script>
+</body></html>

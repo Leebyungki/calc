@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전월세 전환 계산기 - 보증금 월세 전환 | 척척계산기</title>
+<meta name="description" content="전세 보증금을 월세로, 월세를 보증금으로 바꿀 때 금액을 계산합니다. 전월세 전환율과 법정 상한 안내.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/rent-conversion.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>전월세 전환 계산기</h1>
+<p class="sub">보증금을 낮추면 월세가 얼마나 오르는지, 반대로 계산해 드려요.</p>
+<div class="card">
+<div class="row">
+<div><label for="b1">현재 보증금 (원)</label><input id="b1" class="money" inputmode="numeric" placeholder="예: 300,000,000"></div>
+<div><label for="b2">바꿀 보증금 (원)</label><input id="b2" class="money" inputmode="numeric" placeholder="예: 100,000,000"></div>
+</div>
+<div class="row">
+<div><label for="m1">현재 월세 (원)</label><input id="m1" class="money" inputmode="numeric" value="0"></div>
+<div><label for="r">전월세 전환율 (%)</label><input id="r" inputmode="decimal" placeholder="예: 5.5"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>전환 공식</h2>
+<p>월세 증가분 = (현재 보증금 − 바꿀 보증금) × 전환율 ÷ 12</p>
+<p>보증금을 올리고 월세를 낮출 때도 같은 공식을 반대로 적용합니다.</p>
+<h2>법정 전환율 상한</h2>
+<p>주택임대차보호법상 계약 기간 중 또는 갱신 시 보증금을 월세로 바꿀 때 전환율은 '한국은행 기준금리 + 2%p'를 넘을 수 없습니다. 신규 계약은 시장 전환율을 따릅니다. 현재 기준금리는 한국은행 홈페이지에서 확인하세요.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+function calc(){var b1=num('b1'),b2=num('b2'),m1=num('m1'),r=num('r')/100;
+if(!r){alert('전환율을 입력해 주세요');return}
+var diff=b1-b2,m2=m1+diff*r/12;if(m2<0){alert('월세가 0원 아래로 내려갑니다. 금액을 확인해 주세요');return}
+show('out','<div>바뀐 월세</div><div class="big">'+won(m2)+'</div><table><tr><td>보증금 변화</td><td>'+(diff>=0?'-':'+')+won(Math.abs(diff))+'</td></tr><tr><td>월세 변화</td><td>'+(diff>=0?'+':'-')+won(Math.abs(diff*r/12))+'</td></tr><tr><td>연간 월세</td><td>'+won(m2*12)+'</td></tr></table>')}
+</script>
+</body></html>
