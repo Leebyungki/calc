@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 2026 - 입사일·퇴사일로 바로 계산 | 척척계산기</title>
+<meta name="description" content="입사일, 퇴사일, 최근 3개월 급여만 넣으면 예상 퇴직금을 바로 계산합니다. 상여금·연차수당 반영, 평균임금 계산 방법 안내.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/severance.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="weekly-pay.html">주휴수당</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>퇴직금 계산기</h1>
+<p class="sub">1년 이상 일했다면 퇴직금을 받을 수 있어요. 예상 금액을 확인해 보세요.</p>
+<div class="card">
+<div class="row">
+<div><label for="s">입사일</label><input id="s" type="date"></div>
+<div><label for="e">퇴사일 (마지막 근무일 다음 날)</label><input id="e" type="date"></div>
+</div>
+<label for="m">최근 3개월 월평균 급여 (세전, 원)</label><input id="m" class="money" inputmode="numeric" placeholder="예: 3,000,000">
+<div class="row">
+<div><label for="b">연간 상여금 (원)</label><input id="b" class="money" inputmode="numeric" value="0"></div>
+<div><label for="a">연간 연차수당 (원)</label><input id="a" class="money" inputmode="numeric" value="0"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>퇴직금 계산 공식</h2>
+<p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</p>
+<p>1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액(상여금·연차수당은 연간 금액의 3/12 포함)을 그 3개월의 총 일수로 나눈 금액입니다. 계속근로기간이 1년 이상이고 4주 평균 주 15시간 이상 일했다면 받을 수 있습니다.</p>
+<h2>받는 시기</h2>
+<p>퇴직일로부터 14일 이내에 지급해야 하며, 당사자 합의로 연장할 수 있습니다. 퇴직소득세가 공제되므로 실제 입금액은 조금 적을 수 있습니다.</p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다.</footer>
+<script src="common.js"></script>
+<script>
+function calc(){
+ var s=new Date(document.getElementById('s').value),e=new Date(document.getElementById('e').value);
+ if(isNaN(s)||isNaN(e)||e<=s){alert('입사일과 퇴사일을 확인해 주세요');return}
+ var m=num('m');if(!m){alert('월평균 급여를 입력해 주세요');return}
+ var days=Math.round((e-s)/864e5);
+ if(days<365){show('out','<div class="big">0원</div><div class="note">재직기간 '+days+'일 — 1년(365일) 미만이라 퇴직금 대상이 아닙니다.</div>');return}
+ var t=new Date(e);t.setMonth(t.getMonth()-3);var d3=Math.round((e-t)/864e5);
+ var total=m*3+num('b')*3/12+num('a')*3/12;
+ var daily=total/d3,sev=daily*30*days/365;
+ show('out','<div>예상 퇴직금 (세전)</div><div class="big">'+won(sev)+'</div>'+
+ '<table><tr><td>재직일수</td><td>'+days.toLocaleString()+'일 ('+(days/365).toFixed(1)+'년)</td></tr><tr><td>3개월 임금 총액</td><td>'+won(total)+'</td></tr><tr><td>3개월 일수</td><td>'+d3+'일</td></tr><tr><td>1일 평균임금</td><td>'+won(daily)+'</td></tr></table>');
+}
+</script>
+</body></html>

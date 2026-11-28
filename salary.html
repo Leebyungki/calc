@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연봉 실수령액 계산기 2026 - 4대보험·소득세 자동 계산 | 척척계산기</title>
+<meta name="description" content="2026년 4대보험 요율과 소득세 기준으로 연봉 실수령액과 월급 실수령액을 바로 계산합니다. 비과세, 부양가족, 자녀 수 반영.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/salary.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="weekly-pay.html">주휴수당</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>연봉 실수령액 계산기 (2026)</h1>
+<p class="sub">연봉을 넣으면 4대보험과 세금을 뺀 월 실수령액을 알려드려요.</p>
+<div class="card">
+<label for="pay">연봉 (원)</label><input id="pay" class="money" inputmode="numeric" placeholder="예: 40,000,000">
+<div class="row">
+<div><label for="nontax">월 비과세액 (식대 등)</label><input id="nontax" class="money" inputmode="numeric" value="200,000"></div>
+<div><label for="fam">부양가족 수 (본인 포함)</label><input id="fam" inputmode="numeric" value="1"></div>
+</div>
+<label for="kids">8세 이상 20세 이하 자녀 수</label><input id="kids" inputmode="numeric" value="0">
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>2026년 4대보험 요율 (근로자 부담분)</h2>
+<table><tr><th>항목</th><th>요율</th></tr>
+<tr><td>국민연금</td><td>4.75%</td></tr>
+<tr><td>건강보험</td><td>3.595%</td></tr>
+<tr><td>장기요양보험</td><td>건강보험료의 13.14%</td></tr>
+<tr><td>고용보험</td><td>0.9%</td></tr></table>
+<h2>계산 방법</h2>
+<p>월 급여에서 비과세액을 뺀 금액에 4대보험 요율을 곱하고, 소득세는 연간 근로소득공제·인적공제·세액공제를 적용해 12개월로 나눈 추정치입니다. 지방소득세는 소득세의 10%입니다. 회사의 간이세액표 적용 방식에 따라 실제 공제액은 몇 천 원~몇 만 원 차이가 날 수 있습니다.</p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다.</footer>
+<script src="common.js"></script>
+<script>
+function laborDeduct(g){var d;if(g<=5e6)d=g*0.7;else if(g<=15e6)d=3.5e6+(g-5e6)*0.4;else if(g<=45e6)d=7.5e6+(g-15e6)*0.15;else if(g<=1e8)d=12e6+(g-45e6)*0.05;else d=14.75e6+(g-1e8)*0.02;return Math.min(d,2e7)}
+function baseTax(t){var b=[[14e6,.06,0],[5e7,.15,1.26e6],[8.8e7,.24,5.76e6],[1.5e8,.35,15.44e6],[3e8,.38,19.94e6],[5e8,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(var i=0;i<b.length;i++)if(t<=b[i][0])return Math.max(0,t*b[i][1]-b[i][2]);}
+function laborCredit(tax,g){var c=tax<=1.3e6?tax*0.55:715000+(tax-1.3e6)*0.3;var lim;if(g<=3.3e7)lim=740000;else if(g<=7e7)lim=Math.max(660000,740000-(g-3.3e7)*0.008);else if(g<=1.2e8)lim=Math.max(500000,660000-(g-7e7)*0.5);else lim=Math.max(200000,500000-(g-1.2e8)*0.5);return Math.min(c,lim)}
+function calc(){
+ var annual=num('pay');if(!annual){alert('연봉을 입력해 주세요');return}
+ var nt=num('nontax'),fam=Math.max(1,num('fam')),kids=num('kids');
+ var monthly=annual/12,taxable=Math.max(0,monthly-nt);
+ var pBase=Math.min(Math.max(taxable,400000),6370000);
+ var pension=Math.floor(pBase*0.0475/10)*10;
+ var health=Math.floor(taxable*0.03595/10)*10;
+ var care=Math.floor(health*0.1314/10)*10;
+ var emp=Math.floor(taxable*0.009/10)*10;
+ var g=taxable*12;
+ var income=g-laborDeduct(g);
+ var tb=income-1.5e6*fam-pension*12-(health+care+emp)*12;
+ var tax=baseTax(Math.max(0,tb));
+ var kidC=kids<=0?0:kids==1?250000:kids==2?550000:550000+(kids-2)*400000;
+ tax=Math.max(0,tax-laborCredit(tax,g)-130000-kidC);
+ var itax=Math.floor(tax/12/10)*10,ltax=Math.floor(itax*0.1/10)*10;
+ var ded=pension+health+care+emp+itax+ltax,net=monthly-ded;
+ show('out','<div>월 예상 실수령액</div><div class="big">'+won(net)+'</div><div class="note">연 실수령 약 '+won(net*12)+'</div>'+
+ '<table><tr><td>월 급여(세전)</td><td>'+won(monthly)+'</td></tr><tr><td>국민연금</td><td>'+won(pension)+'</td></tr><tr><td>건강보험</td><td>'+won(health)+'</td></tr><tr><td>장기요양</td><td>'+won(care)+'</td></tr><tr><td>고용보험</td><td>'+won(emp)+'</td></tr><tr><td>소득세</td><td>'+won(itax)+'</td></tr><tr><td>지방소득세</td><td>'+won(ltax)+'</td></tr><tr><th>공제 합계</th><th>'+won(ded)+'</th></tr></table>');
+}
+</script>
+</body></html>

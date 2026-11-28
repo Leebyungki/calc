@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주휴수당 계산기 2026 - 최저시급 10,320원 기준 | 척척계산기</title>
+<meta name="description" content="2026년 최저시급 10,320원 기준 주휴수당과 주급·월급 환산액을 바로 계산합니다. 주 15시간 조건, 계산 공식 안내.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/weekly-pay.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="weekly-pay.html">주휴수당</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>주휴수당 계산기 (2026)</h1>
+<p class="sub">시급과 일주일 근무시간을 넣으면 주휴수당과 월급을 알려드려요.</p>
+<div class="card">
+<div class="row">
+<div><label for="w">시급 (원)</label><input id="w" class="money" inputmode="numeric" value="10,320"></div>
+<div><label for="h">일주일 근무시간</label><input id="h" inputmode="decimal" placeholder="예: 20"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>주휴수당 받는 조건</h2>
+<p>일주일 소정근로시간이 15시간 이상이고, 약속한 근무일을 모두 출근했다면 받을 수 있습니다. 아르바이트도 똑같이 적용됩니다.</p>
+<h2>계산 공식</h2>
+<p>주휴수당 = (일주일 근무시간 ÷ 40) × 8 × 시급. 주 40시간 이상 일해도 최대 8시간분까지만 인정됩니다.</p>
+<h2>2026년 최저시급</h2>
+<p>2026년 최저시급은 10,320원입니다. 주 40시간 기준 월급(주휴 포함 209시간)은 2,156,880원입니다.</p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다.</footer>
+<script src="common.js"></script>
+<script>
+function calc(){
+ var w=num('w'),h=num('h');if(!w||!h){alert('시급과 근무시간을 입력해 주세요');return}
+ var hol=h<15?0:Math.min(h,40)/40*8*w;
+ var week=h*w+hol,month=week*365/7/12;
+ show('out','<div>주휴수당 (1주)</div><div class="big">'+won(hol)+'</div>'+(h<15?'<div class="note">주 15시간 미만이라 주휴수당이 없습니다.</div>':'')+
+ '<table><tr><td>주급 (주휴 포함)</td><td>'+won(week)+'</td></tr><tr><td>월급 환산 (세전)</td><td>'+won(month)+'</td></tr><tr><td>월 주휴수당 합계</td><td>'+won(hol*365/7/12)+'</td></tr></table>');
+}
+</script>
+</body></html>

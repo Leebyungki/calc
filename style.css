@@ -1,0 +1,32 @@
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2330;--muted:#667085;--line:#e4e7ec;--brand:#2f6bff;--brand-weak:#e8efff;--good:#0a8f5b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c24;--text:#e7eaf0;--muted:#98a2b3;--line:#2a303b;--brand:#6c94ff;--brand-weak:#1d2a4a;--good:#3ccf91}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+a{color:var(--brand);text-decoration:none}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;font-size:18px;color:var(--text)}
+nav a{margin-left:12px;font-size:14px;color:var(--muted)}
+h1{font-size:24px;margin:24px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--text)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{background:var(--brand-weak);border-radius:12px;padding:16px;margin-top:16px;display:none}
+.result.show{display:block}
+.big{font-size:28px;font-weight:800;color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.tile b{display:block;font-size:17px;margin-bottom:4px}
+.tile span{font-size:13px;color:var(--muted)}
+.ad{min-height:100px;margin:16px 0}
+article h2{font-size:19px;margin-top:28px}
+footer{color:var(--muted);font-size:13px;padding:32px 0;text-align:center}
+@media(max-width:520px){.row,.grid{grid-template-columns:1fr}h1{font-size:21px}nav{display:none}}

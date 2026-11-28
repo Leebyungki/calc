@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출이자 계산기 - 원리금균등·원금균등·만기일시 비교 | 척척계산기</title>
+<meta name="description" content="대출금, 금리, 기간을 넣으면 월 상환액과 총 이자를 바로 계산합니다. 원리금균등, 원금균등, 만기일시 상환 방식 비교와 상환 스케줄표.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/loan.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="weekly-pay.html">주휴수당</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>대출이자 계산기</h1>
+<p class="sub">매달 얼마씩 갚아야 하는지, 이자는 총 얼마인지 확인하세요.</p>
+<div class="card">
+<label for="p">대출금 (원)</label><input id="p" class="money" inputmode="numeric" placeholder="예: 100,000,000">
+<div class="row">
+<div><label for="r">연 금리 (%)</label><input id="r" inputmode="decimal" placeholder="예: 4.5"></div>
+<div><label for="n">대출 기간 (개월)</label><input id="n" inputmode="numeric" placeholder="예: 360"></div>
+</div>
+<label for="t">상환 방식</label>
+<select id="t"><option value="a">원리금균등상환</option><option value="b">원금균등상환</option><option value="c">만기일시상환</option></select>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>상환 방식별 차이</h2>
+<table><tr><th>방식</th><th>특징</th></tr>
+<tr><td>원리금균등</td><td>매달 같은 금액, 계획 세우기 쉬움</td></tr>
+<tr><td>원금균등</td><td>처음 부담 큼, 총 이자 가장 적음</td></tr>
+<tr><td>만기일시</td><td>매달 이자만, 총 이자 가장 많음</td></tr></table>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다.</footer>
+<script src="common.js"></script>
+<script>
+function calc(){
+ var P=num('p'),R=num('r')/100/12,N=Math.round(num('n')),T=document.getElementById('t').value;
+ if(!P||!N){alert('대출금과 기간을 입력해 주세요');return}
+ var rows=[],bal=P,ti=0,first=0;
+ for(var i=1;i<=N;i++){
+  var it=bal*R,pr;
+  if(T=='a'){var pay=R?P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1):P/N;pr=pay-it}
+  else if(T=='b'){pr=P/N}
+  else{pr=i==N?bal:0}
+  bal-=pr;ti+=it;if(i==1)first=pr+it;
+  if(i<=12||i==N)rows.push('<tr><td>'+i+'회</td><td>'+won(pr+it)+'</td><td>'+won(it)+'</td><td>'+won(Math.max(0,bal))+'</td></tr>');
+ }
+ show('out','<div>첫 달 상환액</div><div class="big">'+won(first)+'</div><table><tr><td>총 이자</td><td>'+won(ti)+'</td></tr><tr><td>총 상환액</td><td>'+won(P+ti)+'</td></tr></table>'+
+ '<table><tr><th>회차</th><th>상환액</th><th>이자</th><th>잔액</th></tr>'+rows.join('')+'</table><div class="note">1~12회차와 마지막 회차를 보여줍니다.</div>');
+}
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디데이 계산기 - D-day·날짜 사이 일수·며칠 후 날짜 | 척척계산기</title>
+<meta name="description" content="오늘부터 특정 날짜까지 D-day, 두 날짜 사이 일수, 며칠 후 날짜를 바로 계산합니다. 100일, 1000일 기념일 계산도 간편하게.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/dday.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="weekly-pay.html">주휴수당</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>디데이 계산기</h1>
+<p class="sub">D-day, 기념일, 며칠 후 날짜를 한 번에 계산하세요.</p>
+<div class="card">
+<label for="d1">기준일 (비워두면 오늘)</label><input id="d1" type="date">
+<label for="d2">목표일</label><input id="d2" type="date">
+<button onclick="dday()">D-day 계산</button>
+<div id="out1" class="result"></div>
+</div>
+<div class="card">
+<label for="d3">시작일</label><input id="d3" type="date">
+<label for="k">며칠 후</label><input id="k" inputmode="numeric" placeholder="예: 100">
+<label><input id="inc" type="checkbox" style="width:auto"> 시작일을 1일로 계산 (연애·출산 기념일 방식)</label>
+<button onclick="after()">날짜 계산</button>
+<div id="out2" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다.</footer>
+<script src="common.js"></script>
+<script>
+var W=['일','월','화','수','목','금','토'];
+function d0(v){var d=v?new Date(v+'T00:00:00'):new Date();d.setHours(0,0,0,0);return d}
+function fmt(d){return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')'}
+function dday(){var a=d0(document.getElementById('d1').value),bv=document.getElementById('d2').value;if(!bv){alert('목표일을 입력해 주세요');return}
+ var b=d0(bv),n=Math.round((b-a)/864e5);
+ show('out1','<div class="big">'+(n>0?'D-'+n:n==0?'D-Day':'D+'+(-n))+'</div><div class="note">'+fmt(a)+' → '+fmt(b)+' · '+Math.abs(n).toLocaleString()+'일 차이</div>')}
+function after(){var v=document.getElementById('d3').value,k=num('k');if(!v||!k){alert('시작일과 일수를 입력해 주세요');return}
+ var d=d0(v);d.setDate(d.getDate()+k-(document.getElementById('inc').checked?1:0));
+ show('out2','<div>'+k+'일 후</div><div class="big">'+fmt(d)+'</div>')}
+</script>
+</body></html>
