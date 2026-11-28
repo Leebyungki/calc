@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복리 계산기 - 월 적립식 복리 수익 계산 | 척척계산기</title>
+<meta name="description" content="초기 투자금과 매달 적립금, 연 수익률, 기간으로 복리 미래가치를 계산합니다. 72의 법칙, 연도별 자산 증가표.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/compound.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>복리 계산기</h1>
+<p class="sub">매달 꾸준히 넣으면 몇 년 뒤 얼마가 되는지 계산해 드려요. (월 복리, 세전)</p>
+<div class="card">
+<div class="row">
+<div><label for="p">초기 투자금 (원)</label><input id="p" class="money" inputmode="numeric" value="0"></div>
+<div><label for="c">매달 적립금 (원)</label><input id="c" class="money" inputmode="numeric" placeholder="예: 300,000"></div>
+</div>
+<div class="row">
+<div><label for="r">연 수익률 (%)</label><input id="r" inputmode="decimal" placeholder="예: 7"></div>
+<div><label for="y">기간 (년)</label><input id="y" inputmode="numeric" placeholder="예: 10"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>복리란?</h2>
+<p>이자에도 이자가 붙는 방식입니다. 기간이 길수록 단리와의 차이가 크게 벌어집니다. 이 계산기는 매달 수익이 재투자되는 월 복리로 계산합니다.</p>
+<h2>72의 법칙</h2>
+<p>72 ÷ 연 수익률 = 원금이 두 배가 되는 대략적인 햇수. 연 6%면 약 12년, 연 8%면 약 9년입니다.</p>
+<p class="note">투자 수익률은 보장되지 않으며, 세금과 수수료는 반영하지 않았습니다.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+function calc(){var p=num('p'),c=num('c'),r=num('r')/100/12,y=Math.round(num('y'));if((!p&&!c)||!y){alert('금액과 기간을 입력해 주세요');return}
+var v=p,rows=[];for(var i=1;i<=y*12;i++){v=v*(1+r)+c;if(i%12==0)rows.push('<tr><td>'+(i/12)+'년</td><td>'+won(p+c*i)+'</td><td>'+won(v)+'</td></tr>')}
+var put=p+c*y*12;
+show('out','<div>'+y+'년 후 예상 자산</div><div class="big">'+won(v)+'</div><table><tr><td>넣은 돈</td><td>'+won(put)+'</td></tr><tr><td>수익</td><td>'+won(v-put)+'</td></tr><tr><td>72의 법칙 (두 배)</td><td>'+(r?'약 '+(72/(r*1200)).toFixed(1)+'년':'-')+'</td></tr></table><table><tr><th>기간</th><th>넣은 돈</th><th>평가액</th></tr>'+rows.join('')+'</table>')}
+</script>
+</body></html>

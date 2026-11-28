@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4대보험 계산기 2026 - 근로자·사업주 부담금 | 척척계산기</title>
+<meta name="description" content="2026년 4대보험 요율로 국민연금, 건강보험, 장기요양보험, 고용보험의 근로자 부담분과 사업주 부담분을 계산합니다.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/insurance.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>4대보험 계산기 (2026)</h1>
+<p class="sub">월 급여를 넣으면 근로자와 사업주가 각각 내는 4대보험료를 알려드려요.</p>
+<div class="card">
+<label for="m">월 급여 (비과세 제외, 원)</label><input id="m" class="money" inputmode="numeric" placeholder="예: 3,000,000">
+<label for="size">사업장 규모 (고용보험 사업주 요율)</label><select id="size"><option value="0.0115">150인 미만</option><option value="0.0135">150인 이상 (우선지원대상기업)</option><option value="0.0155">150~1000인 미만</option><option value="0.0175">1000인 이상·국가기관</option></select>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>2026년 4대보험 요율</h2>
+<table><tr><th>항목</th><th>근로자</th><th>사업주</th></tr>
+<tr><td>국민연금</td><td>4.75%</td><td>4.75%</td></tr>
+<tr><td>건강보험</td><td>3.595%</td><td>3.595%</td></tr>
+<tr><td>장기요양</td><td colspan="2">건강보험료의 13.14% (각각)</td></tr>
+<tr><td>고용보험</td><td>0.9%</td><td>1.15%~1.75%</td></tr>
+<tr><td>산재보험</td><td>없음</td><td>업종별 상이</td></tr></table>
+<p>국민연금은 기준소득월액 상·하한(월 40만~637만원)이 적용됩니다. 산재보험은 업종별 요율이 달라 계산에서 제외했습니다.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+function r10(n){return Math.floor(n/10)*10}
+function calc(){var m=num('m');if(!m){alert('월 급여를 입력해 주세요');return}
+var pb=Math.min(Math.max(m,400000),6370000),pe=r10(pb*0.0475),he=r10(m*0.03595),ce=r10(he*0.1314),ee=r10(m*0.009),es=r10(m*parseFloat(document.getElementById('size').value));
+var me=pe+he+ce+ee,ms=pe+he+ce+es;
+show('out','<div>근로자 월 부담 합계</div><div class="big">'+won(me)+'</div><table><tr><th>항목</th><th>근로자</th><th>사업주</th></tr><tr><td>국민연금</td><td>'+won(pe)+'</td><td>'+won(pe)+'</td></tr><tr><td>건강보험</td><td>'+won(he)+'</td><td>'+won(he)+'</td></tr><tr><td>장기요양</td><td>'+won(ce)+'</td><td>'+won(ce)+'</td></tr><tr><td>고용보험</td><td>'+won(ee)+'</td><td>'+won(es)+'</td></tr><tr><th>합계</th><th>'+won(me)+'</th><th>'+won(ms)+'</th></tr></table><div class="note">사업주 부담에 산재보험은 빠져 있어요.</div>')}
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퍼센트 계산기 - 비율·증감률·할인율 계산 | 척척계산기</title>
+<meta name="description" content="몇 퍼센트인지, 퍼센트 값이 얼마인지, 증가율·감소율, 할인가를 바로 계산합니다. 백분율 계산 공식 안내.">
+<link rel="canonical" href="https://leebyungki.github.io/calc/percent.html">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">척척계산기</a>
+<nav><a href="salary.html">실수령액</a><a href="severance.html">퇴직금</a><a href="unemployment.html">실업급여</a><a href="loan.html">대출이자</a><a href="dday.html">디데이</a></nav></div></header>
+<main class="wrap">
+<h1>퍼센트 계산기</h1>
+<p class="sub">필요한 계산을 고르고 숫자 두 개만 넣으세요.</p>
+<div class="card">
+<label for="mode">계산 종류</label><select id="mode">
+<option value="of">A의 B%는 얼마?</option>
+<option value="ratio">A는 B의 몇 %?</option>
+<option value="change">A에서 B로 몇 % 변했나? (증감률)</option>
+<option value="disc">A원에서 B% 할인하면?</option></select>
+<div class="row">
+<div><label for="a">A</label><input id="a" inputmode="decimal" placeholder="예: 50000"></div>
+<div><label for="b">B</label><input id="b" inputmode="decimal" placeholder="예: 20"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div id="out" class="result"></div>
+</div>
+<div class="ad"><!-- 애드센스 광고 자리 --></div>
+<article class="card">
+<h2>퍼센트 계산 공식</h2>
+<table><tr><th>계산</th><th>공식</th></tr>
+<tr><td>A의 B%</td><td>A × B ÷ 100</td></tr>
+<tr><td>A는 B의 몇 %</td><td>A ÷ B × 100</td></tr>
+<tr><td>증감률</td><td>(B − A) ÷ A × 100</td></tr>
+<tr><td>할인가</td><td>A × (1 − B ÷ 100)</td></tr></table>
+<h2>퍼센트와 퍼센트포인트(%p)</h2>
+<p>금리가 3%에서 4%로 오르면 '1%p 상승'이고, 증가율로는 약 33.3% 상승입니다. 비율끼리의 차이는 %p로 표현합니다.</p>
+<h2>다른 계산기</h2>
+<p><a href="index.html">척척계산기 전체 보기</a></p>
+</article>
+</main>
+<footer>© 2026 척척계산기 · 계산 결과는 참고용이며 실제와 다를 수 있습니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<script src="common.js"></script>
+<script>
+function f(n){return (Math.round(n*100)/100).toLocaleString('ko-KR')}
+function calc(){var a=parseFloat(document.getElementById('a').value.replace(/,/g,'')),b=parseFloat(document.getElementById('b').value.replace(/,/g,'')),m=document.getElementById('mode').value;
+if(isNaN(a)||isNaN(b)){alert('A와 B를 입력해 주세요');return}
+var r,d='';
+if(m=='of'){r=f(a*b/100);d=f(a)+'의 '+f(b)+'%'}
+else if(m=='ratio'){if(!b){alert('B는 0이 될 수 없어요');return}r=f(a/b*100)+'%';d=f(a)+'는 '+f(b)+'의'}
+else if(m=='change'){if(!a){alert('A는 0이 될 수 없어요');return}var c=(b-a)/a*100;r=(c>=0?'+':'')+f(c)+'%';d=f(a)+' → '+f(b)+(c>=0?' (증가)':' (감소)')}
+else{r=f(a*(1-b/100));d=f(a)+'에서 '+f(b)+'% 할인 (할인액 '+f(a*b/100)+')'}
+show('out','<div>'+d+'</div><div class="big">'+r+'</div>')}
+</script>
+</body></html>
